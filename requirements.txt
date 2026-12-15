@@ -1,0 +1,40 @@
+
+# Deep Learning
+torch
+torch-geometric>=2.5.0
+
+# Data Processing
+numpy
+pandas
+scipy
+
+# Machine Learning
+scikit-learn
+
+# Graph Analysis
+networkx
+
+# Data Visualization
+matplotlib
+seaborn
+
+# Model Optimization
+onnx
+onnxscript
+onnxruntime
+
+# Backend Development
+fastapi
+uvicorn
+pydantic
+
+# Notebook Environment use google colab or jupyter notebook
+# jupyter
+# ipykernel
+
+# Testing and Utilities
+pytest
+httpx
+requests
+psutil
+certifi
