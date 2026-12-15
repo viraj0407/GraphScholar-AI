@@ -1,0 +1,2 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+GET,Citation exploration,HTTPError('500 Server Error: Internal Server Error for url: Citation exploration'),15,2026-12-15T12:32:24Z,2026-12-15T12:33:20Z

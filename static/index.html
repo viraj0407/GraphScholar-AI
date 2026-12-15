@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   GraphScholar AI
+  </title>
+  <link href="/static/style.css" rel="stylesheet"/>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js">
+  </script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/cytoscape@3.30.4/dist/cytoscape.min.js">
+  </script>
+  <script defer="" src="/static/script.js">
+  </script>
+ </head>
+ <body>
+  <a class="skip-link" href="#main-content">
+   Skip to content
+  </a>
+  <aside>
+   <a class="brand" href="#overview">
+    ◈ GraphScholar
+    <b>
+     AI
+    </b>
+    <small>
+     RESEARCH INTELLIGENCE
+    </small>
+   </a>
+   <nav aria-label="Dashboard navigation">
+    <a class="nav-link" href="#overview">
+     Overview
+    </a>
+    <a class="nav-link" href="#classifier">
+     Paper classifier
+    </a>
+    <a class="nav-link" href="#network">
+     Citation explorer
+    </a>
+    <a class="nav-link" href="#datasets">
+     Datasets
+    </a>
+    <a class="nav-link" href="#benchmarks">
+     Model benchmarks
+    </a>
+    <a class="nav-link" href="#performance">
+     Performance
+    </a>
+   </nav>
+   <a class="docs" href="/docs">
+    API documentation ↗
+   </a>
+  </aside>
+  <main id="main-content">
+   <header>
+    <div>
+     <small>
+      GRAPH LEARNING / WORKSPACE
+     </small>
+     <h1>
+      Research intelligence
+     </h1>
+    </div>
+    <span id="health" role="status">
+     Connecting…
+    </span>
+   </header>
+   <section id="overview" tabindex="-1">
+    <p class="intro">
+     Explore research paper classifications and citation relationships across three benchmark datasets.
+    </p>
+    <div class="grid stats" id="stats">
+    </div>
+    <p class="muted" id="availability">
+    </p>
+   </section>
+   <section id="classifier" tabindex="-1">
+    <h2>
+     Paper classifier
+    </h2>
+    <div class="panel">
+     <form id="predictForm">
+      <label>
+       Dataset
+       <select id="dataset" required="">
+       </select>
+      </label>
+      <label>
+       Paper node ID
+       <input id="node" min="0" required="" step="1" type="number" value="100"/>
+      </label>
+      <button type="submit">
+       Classify paper
+      </button>
+     </form>
+     <p id="predictionStatus" role="status">
+     </p>
+     <div class="grid stats" id="prediction">
+     </div>
+     <div class="chart">
+      <canvas aria-label="Class probability distribution" id="probChart" role="img">
+      </canvas>
+     </div>
+     <div id="probTable">
+     </div>
+     <div class="actions">
+      <button disabled="" id="jsonExport" type="button">
+       Download JSON
+      </button>
+      <button disabled="" id="csvExport" type="button">
+       Download CSV
+      </button>
+      <button disabled="" id="explorePrediction" type="button">
+       Explore this node
+      </button>
+     </div>
+     <p class="muted">
+      Class IDs are dataset-specific. Softmax scores are not calibrated confidence. This classifier uses benchmark features, not arbitrary paper text.
+     </p>
+    </div>
+   </section>
+   <section id="network" tabindex="-1">
+    <h2>
+     Citation explorer
+    </h2>
+    <div class="panel">
+     <form id="graphForm">
+      <label>
+       Dataset
+       <select id="graphDataset" required="">
+       </select>
+      </label>
+      <label>
+       Center node
+       <input id="graphNode" min="0" required="" step="1" type="number" value="100"/>
+      </label>
+      <label>
+       Hops
+       <select id="hops">
+        <option>
+         1
+        </option>
+        <option selected="">
+         2
+        </option>
+       </select>
+      </label>
+      <button type="submit">
+       Explore network
+      </button>
+     </form>
+     <p id="graphStatus" role="status">
+     </p>
+     <div aria-label="Interactive citation network" id="cy">
+     </div>
+     <p class="muted" id="nodeDetail">
+      Select a node to inspect it. Scroll to zoom; drag to pan.
+     </p>
+     <button disabled="" id="fitGraph" type="button">
+      Fit graph
+     </button>
+     <div class="grid stats" id="graphStats">
+     </div>
+    </div>
+   </section>
+   <section id="datasets" tabindex="-1">
+    <h2>
+     Dataset explorer
+    </h2>
+    <div class="grid" id="datasetCards">
+    </div>
+   </section>
+   <section id="benchmarks" tabindex="-1">
+    <h2>
+     Model benchmarks
+    </h2>
+    <div class="panel">
+     <label>
+      Evaluation split
+      <select id="split">
+       <option value="validation">
+        Validation
+       </option>
+       <option value="test">
+        Test
+       </option>
+      </select>
+     </label>
+     <p id="benchmarkStatus" role="status">
+     </p>
+     <div class="chart tall">
+      <canvas aria-label="Model Macro F1 comparison" id="benchmarkChart" role="img">
+      </canvas>
+     </div>
+     <div id="benchmarkTable">
+     </div>
+    </div>
+   </section>
+   <section id="performance" tabindex="-1">
+    <h2>
+     ONNX performance
+    </h2>
+    <div class="panel">
+     <p id="performanceStatus" role="status">
+     </p>
+     <div class="chart">
+      <canvas aria-label="Recorded inference latency" id="latencyChart" role="img">
+      </canvas>
+     </div>
+     <div id="performanceTable">
+     </div>
+     <p class="muted">
+      Recorded benchmark inference latency is distinct from cached API lookup latency.
+     </p>
+    </div>
+   </section>
+   <footer>
+    GraphScholar AI · Benchmark research prototype · FastAPI + ONNX Runtime
+   </footer>
+  </main>
+ </body>
+</html>

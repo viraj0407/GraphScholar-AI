@@ -1,0 +1,4 @@
+dataset,model,max_absolute_error,mean_absolute_error,prediction_agreement,numerical_parity
+cora,gat,4.76837158203125e-07,2.7171713767870642e-08,1.0,True
+citeseer,gcn,3.5762786865234375e-07,2.386214426053357e-08,1.0,True
+pubmed,gcn,9.5367431640625e-07,4.668168074317691e-08,1.0,True

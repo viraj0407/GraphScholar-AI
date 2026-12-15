@@ -1,0 +1,61 @@
+# Append to api/inference.py
+
+def citation_neighborhood(dataset, node_id, hops=2, limit=100):
+    from collections import deque
+    data = load_benchmark_data(dataset)
+    labels = data['labels']
+    if not 0 <= node_id < len(labels):
+        raise ValueError('Node ID is outside dataset range.')
+    adjacency = [set() for _ in range(len(labels))]
+    for a, b in data['edge_indices'].T:
+        a, b = int(a), int(b)
+        if a != b:
+            adjacency[a].add(b)
+            adjacency[b].add(a)
+    seen = {node_id}
+    queue = deque([(node_id, 0)])
+    truncated = False
+    while queue:
+        node, depth = queue.popleft()
+        if depth >= hops:
+            continue
+        for neighbor in sorted(adjacency[node]):
+            if neighbor in seen:
+                continue
+            if len(seen) >= limit:
+                truncated = True
+                continue
+            seen.add(neighbor)
+            queue.append((neighbor, depth + 1))
+    return {
+        'dataset': dataset, 'center': node_id, 'hops': hops,
+        'truncated': truncated,
+        'nodes': [{'id': n, 'class_id': int(labels[n])} for n in sorted(seen)],
+        'edges': [{'source': n, 'target': m} for n in sorted(seen)
+                  for m in sorted(adjacency[n] & seen) if n < m]
+    }
+
+# In api/main.py: REMOVE the existing @app.get('/') home function.
+# Append the following at module level (after app and DatasetName exist).
+
+from pathlib import Path
+from fastapi import Query
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from api.inference import citation_neighborhood
+
+STATIC_DIR = Path(__file__).resolve().parents[1] / 'static'
+app.mount('/static', StaticFiles(directory=STATIC_DIR), name='static')
+
+@app.get('/', include_in_schema=False)
+def dashboard():
+    return FileResponse(STATIC_DIR / 'index.html')
+
+@app.get('/graph/neighborhood')
+def graph_neighborhood(
+    dataset: DatasetName = 'cora',
+    node_id: int = Query(100, ge=0),
+    hops: int = Query(2, ge=1, le=2),
+    limit: int = Query(100, ge=1, le=100),
+):
+    return citation_neighborhood(dataset, node_id, hops, limit)

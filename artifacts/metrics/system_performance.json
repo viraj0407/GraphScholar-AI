@@ -1,0 +1,41 @@
+[
+    {
+        "dataset": "cora",
+        "architecture": "GAT",
+        "requests": 100,
+        "cold_latency_ms": 2451.648,
+        "warm_mean_ms": 0.0254,
+        "warm_median_ms": 0.0248,
+        "warm_p95_ms": 0.0269,
+        "warm_p99_ms": 0.0325,
+        "initial_memory_mb": 45.72,
+        "loaded_memory_mb": 78.72,
+        "final_memory_mb": 79.54
+    },
+    {
+        "dataset": "citeseer",
+        "architecture": "GCN",
+        "requests": 100,
+        "cold_latency_ms": 348.6073,
+        "warm_mean_ms": 0.0341,
+        "warm_median_ms": 0.0358,
+        "warm_p95_ms": 0.037,
+        "warm_p99_ms": 0.0418,
+        "initial_memory_mb": 55.76,
+        "loaded_memory_mb": 113.16,
+        "final_memory_mb": 113.16
+    },
+    {
+        "dataset": "pubmed",
+        "architecture": "GCN",
+        "requests": 100,
+        "cold_latency_ms": 496.5967,
+        "warm_mean_ms": 0.0193,
+        "warm_median_ms": 0.0212,
+        "warm_p95_ms": 0.0249,
+        "warm_p99_ms": 0.0258,
+        "initial_memory_mb": 55.85,
+        "loaded_memory_mb": 164.7,
+        "final_memory_mb": 164.7
+    }
+]
