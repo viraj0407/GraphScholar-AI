@@ -1,0 +1,4 @@
+dataset,nodes,edge_entries,unique_edges,features,classes,average_degree,maximum_degree,minimum_degree,isolated_nodes,graph_density,connected_components,largest_component,feature_sparsity,edge_homophily,class_imbalance_ratio
+cora,2708,10556,5278,1433,7,3.8981,168,1,0,0.0014399999126942077,78,2485,0.9873,0.81,4.5444
+citeseer,3327,9104,4552,3703,6,2.7364,99,0,48,0.0008227297529768376,438,2120,0.9915,0.7355,2.6553
+pubmed,19717,88648,44324,500,3,4.496,171,1,0,0.00022803908825811382,1,19717,0.8998,0.8024,1.9193
