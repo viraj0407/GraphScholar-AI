@@ -74,3 +74,66 @@ def run(data,graph=None,kinds=('logistic_regression','random_forest','mlp'),seed
                 record(k,kind,t,p,elapsed,ep); torch.save({'state_dict':model.cpu().state_dict(),'input_dim':x.shape[1],'num_classes':c,'kind':kind},ART/f'models/{tag}.pt')
             print(k,kind,'complete',flush=True)
     return pd.DataFrame(rows)
+
+def export_gnn_onnx(
+    model,
+    x,
+    edge_index,
+    output_path
+):
+
+    import onnx
+
+    model = model.cpu().eval()
+
+    x = x.detach().cpu().float()
+
+    edge_index = (
+        edge_index.detach().cpu().long()
+    )
+
+    with torch.no_grad():
+
+        torch.onnx.export(
+
+            model,
+
+            (x, edge_index),
+
+            str(output_path),
+
+            input_names=[
+                "node_features",
+                "edge_indices"
+            ],
+
+            output_names=["logits"],
+
+            dynamic_axes={
+                "node_features": {
+                    0: "num_nodes"
+                },
+                "edge_indices": {
+                    1: "num_edges"
+                },
+                "logits": {
+                    0: "num_nodes"
+                }
+            },
+
+            opset_version=18,
+
+            dynamo=False
+
+        )
+
+    onnx_model = onnx.load(
+        str(output_path)
+    )
+
+    onnx.checker.check_model(onnx_model)
+
+    print("ONNX structural validation passed.")
+    print("Exported:", output_path)
+
+    return output_path
