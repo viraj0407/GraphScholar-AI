@@ -1,0 +1,23 @@
+name: Release validation
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-api.txt pytest pytest-cov httpx requests
+      - run: python -m pytest tests/test_release_security.py -q
+      - run: python -m pytest tests/test_system.py tests/test_release_security.py --cov=api --cov-report=term-missing --cov-fail-under=85
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install torch-geometric pandas scipy scikit-learn joblib psutil
+      - run: python -m scripts.verify_onnx
+      - run: docker build -t graphscholar-ai .
+      - run: |
+          docker run -d --name graphscholar -p 8000:8000 graphscholar-ai
+          for i in $(seq 1 30); do curl -fsS http://localhost:8000/ready && break; sleep 2; done
+          python scripts/smoke_live.py http://localhost:8000

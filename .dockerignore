@@ -1,0 +1,10 @@
+.venv
+.git
+.env*
+__pycache__
+data
+notebooks
+artifacts/models
+artifacts/checkpoints
+artifacts/processed
+*.pre-release

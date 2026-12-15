@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: graphscholar-ai
+    runtime: docker
+    plan: free
+    healthCheckPath: /ready
+    autoDeployTrigger: "off"

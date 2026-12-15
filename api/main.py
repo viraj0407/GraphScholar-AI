@@ -408,3 +408,13 @@ def get_metrics():
                 )
 
     return reports
+
+# GraphScholar release middleware
+from api.security import ReleaseSecurity
+from fastapi.responses import JSONResponse
+app.add_middleware(ReleaseSecurity)
+
+@app.get("/ready", include_in_schema=False)
+def readiness():
+    state = health()
+    return JSONResponse(state, status_code=200 if state["status"] == "healthy" else 503)

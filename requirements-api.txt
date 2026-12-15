@@ -4,4 +4,3 @@ pydantic>=2.7
 onnxruntime>=1.18
 numpy>=1.26
 httpx
-pytest

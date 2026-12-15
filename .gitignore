@@ -33,3 +33,7 @@ artifacts/checkpoints/
 # Operating system
 .DS_Store
 Thumbs.db
+
+.coverage
+htmlcov/
+*.pre-release
